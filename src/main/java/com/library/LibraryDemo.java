@@ -1,6 +1,11 @@
 package com.library;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 public class LibraryDemo {
+    private static final Logger log = LoggerFactory.getLogger(LibraryDemo.class);
+
     public static void main(String[] args) {
         Library lib = new Library();
         lib.addBook(new Book("978-1", "Java Core", Genre.JAVA, 2));
@@ -10,22 +15,19 @@ public class LibraryDemo {
         Member alice = new Member(1, "Alice");
         Member bob = new Member(2, "Bob");
 
-        System.out.println(lib.describe(lib.borrow(alice, "978-1")));
-        System.out.println(lib.describe(lib.borrow(bob, "978-1")));
-        System.out.println(lib.describe(lib.borrow(alice, "978-1")));
-        System.out.println(lib.describe(lib.borrow(bob, "978-2")));
-        System.out.println(lib.describe(lib.borrow(alice, "978-2")));
+        lib.borrow(alice, "978-1");
+        lib.borrow(bob, "978-1");
+        lib.borrow(alice, "978-1"); // đã mượn
+        lib.borrow(bob, "978-2");
+        lib.borrow(alice, "978-2"); // hết bản Spring
 
-        System.out.println("search java: " + lib.searchTitle("java"));
-        System.out.println("by genre: " + lib.countByGenre());
-        System.out.println(
-                "available: "
-                        + lib.availableBooks().stream().map(Book::title).toList());
+        lib.searchTitle("java");
 
-        System.out.println("return alice 978-1: " + lib.returnBook(1, "978-1"));
-        System.out.println(
-                "available after return: "
-                        + lib.availableBooks().stream().map(Book::title).toList());
-        System.out.println(lib.describe(lib.borrow(alice, "978-2")));
+        log.info("by genre={}", lib.countByGenre());
+        log.info("available={}", lib.availableBooks().stream().map(Book::title).toList());
+        log.info("return alice 978-1={}", lib.returnBook(1, "978-1"));
+        log.info("available after return={}", lib.availableBooks().stream().map(Book::title).toList());
+
+        lib.borrow(alice, "978-2");
     }
 }
